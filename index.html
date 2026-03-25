@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secando com Sabor - O Guia Definitivo</title>
+    <style>
+        /* Reset Básico e Fontes */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;800&display=swap');
+
+        :root {
+            --primary: #00e676; /* Verde Neon Saúde */
+            --secondary: #00b359;
+            --dark: #121212;
+            --light: #ffffff;
+            --gray: #f4f7f6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--gray); color: #333; overflow-x: hidden; scroll-behavior: smooth; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; text-align: center; }
+
+        /* Barra de Urgência no Topo */
+        .top-bar {
+            background: linear-gradient(90deg, #ff416c, #ff4b2b);
+            color: white; text-align: center; padding: 10px; font-weight: bold;
+            font-size: 0.9rem; position: sticky; top: 0; z-index: 100;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative; padding: 80px 20px 40px;
+            background: url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            background-attachment: fixed; color: var(--light);
+        }
+
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(18,18,18,0.95));
+        }
+
+        .hero-content { position: relative; z-index: 2; }
+        .headline { font-size: 3rem; margin-bottom: 20px; line-height: 1.2; }
+        .highlight { color: var(--primary); text-shadow: 0 0 15px rgba(0, 230, 118, 0.4); }
+        .subheadline { font-size: 1.2rem; color: #ccc; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;}
+
+        /* Imagem E-book */
+        .ebook-img {
+            max-width: 500px; width: 100%; margin: 0 auto 40px auto;
+            display: block; border-radius: 10px;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.6));
+        }
+        .floating { animation: float 4s ease-in-out infinite; }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
+
+        /* Botões */
+        .cta-button {
+            display: inline-block; background: linear-gradient(45deg, var(--secondary), var(--primary));
+            color: var(--dark); font-size: 1.4rem; font-weight: 800; padding: 18px 45px;
+            border-radius: 50px; text-decoration: none; box-shadow: 0 10px 25px rgba(0, 230, 118, 0.4);
+            transition: 0.3s; border: none; cursor: pointer; width: 100%; max-width: 400px;
+        }
+        .cta-button:hover { transform: scale(1.05); box-shadow: 0 15px 35px rgba(0, 230, 118, 0.6); }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.7); } 70% { transform: scale(1.03); box-shadow: 0 0 0 15px rgba(0, 230, 118, 0); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 230, 118, 0); } }
+
+        /* NOVO: Seção Dores (Persuasão) */
+        .pain-section { padding: 80px 20px; background-color: var(--gray); }
+        .pain-section h2 { font-size: 2.2rem; margin-bottom: 30px; color: var(--dark); }
+        .pain-list { text-align: left; max-width: 700px; margin: 0 auto 40px auto; font-size: 1.2rem; }
+        .pain-list p { margin-bottom: 15px; padding-left: 30px; position: relative; }
+        .pain-list p::before { content: '❌'; position: absolute; left: 0; color: red; }
+        
+        /* Benefícios Glassmorphism */
+        .benefits { padding: 80px 20px; background-color: var(--dark); color: var(--light); }
+        .benefits h2 { margin-bottom: 50px; font-size: 2.2rem; }
+        .benefit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 40px;}
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 40px 20px; transition: 0.3s;
+        }
+        .glass-card:hover { transform: translateY(-10px); background: rgba(255, 255, 255, 0.1); }
+        .benefit-icon { font-size: 3rem; display: block; margin-bottom: 15px; }
+
+        /* NOVO: Prova Social (Depoimentos) */
+        .testimonials { padding: 80px 20px; background-color: var(--light); }
+        .testimonials h2 { font-size: 2.2rem; margin-bottom: 40px; color: var(--dark); }
+        .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto 40px auto; }
+        .testi-card { background: var(--gray); padding: 30px; border-radius: 15px; text-align: left; border-left: 5px solid var(--primary); font-style: italic; }
+        .testi-author { font-weight: bold; margin-top: 15px; color: var(--dark); display: block; font-style: normal; }
+
+        /* NOVO: Garantia */
+        .guarantee { padding: 60px 20px; background-color: var(--dark); color: var(--light); }
+        .guarantee-box { border: 2px dashed var(--primary); border-radius: 15px; padding: 40px 20px; max-width: 700px; margin: 0 auto; }
+        .guarantee-box h2 { color: var(--primary); margin-bottom: 15px; }
+
+        /* FAQ */
+        .faq-section { padding: 80px 20px; background: var(--gray); }
+        .faq-section h2 { margin-bottom: 40px; font-size: 2.2rem; color: var(--dark); }
+        .faq-container { max-width: 800px; margin: 0 auto; text-align: left; }
+        .faq-item { border-bottom: 1px solid #ddd; margin-bottom: 10px; }
+        .faq-question {
+            width: 100%; background: none; border: none; padding: 20px 0; font-size: 1.2rem; font-weight: 500;
+            color: var(--dark); text-align: left; cursor: pointer; display: flex; justify-content: space-between; transition: 0.3s;
+        }
+        .faq-question:hover { color: var(--secondary); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        .faq-answer p { padding-bottom: 20px; color: #555; }
+        .faq-item.active .arrow { transform: rotate(180deg); transition: 0.3s; color: var(--primary); }
+
+        /* Oferta Final */
+        .offer { padding: 80px 20px 120px; background: var(--light); }
+        .offer h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .final-dish-img { max-width: 600px; width: 100%; border-radius: 20px; margin-bottom: 40px; box-shadow: 0 15px 30px rgba(0,0,0,0.5); border: 3px solid var(--primary); }
+        .price-call { font-size: 1.2rem; margin-bottom: 10px; color: #aaa; }
+        .final-price { font-size: 4.5rem; font-weight: 800; color: var(--primary); margin-bottom: 40px; }
+
+        /* NOVO: Botão Fixo no Rodapé (O Perseguidor) */
+        .floating-bottom-bar {
+            position: fixed; bottom: 0; left: 0; width: 100%;
+            background: rgba(18, 18, 18, 0.95); backdrop-filter: blur(10px);
+            padding: 15px; display: flex; justify-content: center; align-items: center;
+            z-index: 999; transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.5); border-top: 1px solid rgba(0, 230, 118, 0.3);
+        }
+        .floating-bottom-bar.show { transform: translateY(0); }
+        .floating-bottom-bar .cta-button { padding: 12px 30px; font-size: 1.1rem; max-width: 90%; margin: 0; }
+
+        /* Footer */
+        .footer { background: #0a0a0a; color: #666; padding: 30px 20px 80px; font-size: 0.9rem; }
+
+        @media (max-width: 600px) {
+            .headline { font-size: 2.2rem; }
+            .final-price { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        ⚡ OFERTA DE LANÇAMENTO: O desconto expira em <span id="timer">15:00</span>
+    </div>
+
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1 class="headline">PERCA PESO SEM PASSAR FOME E <span class="highlight">SEM GASTAR FORTUNAS!</span></h1>
+            <p class="subheadline">Descubra 30 receitas deliciosas, baratas e práticas que vão transformar o seu corpo em poucas semanas, comendo o que você gosta.</p>
+            
+            <img src="1774393307.png" alt="Capa E-book Secando com Sabor" class="ebook-img floating">
+
+            <a href="https://pay.kiwify.com.br/jcIhnRo" class="cta-button pulse">QUERO SECAR COM SABOR</a>
+        </div>
+    </header>
+
+    <section class="pain-section">
+        <div class="container">
+            <h2>Essa história soa familiar para você?</h2>
+            <div class="pain-list">
+                <p>Já tentou fazer dietas malucas, perdeu peso, mas ganhou tudo de novo semanas depois (o famoso efeito sanfona).</p>
+                <p>Não aguenta mais comer frango seco com batata doce sem sal todos os dias.</p>
+                <p>Acha que comer saudável é muito caro e não cabe no orçamento do supermercado.</p>
+                <p>Não tem tempo para passar horas na cozinha preparando marmitas complicadas.</p>
+            </div>
+            <p style="font-size: 1.2rem; font-weight: bold; margin-bottom: 30px;">Se você marcou mentalmente pelo menos uma opção acima, <span style="color: var(--secondary);">o Secando com Sabor foi feito para você.</span></p>
+            <a href="https://pay.kiwify.com.br/jcIhnRo" class="cta-button">QUERO MUDAR ESSA REALIDADE</a>
+        </div>
+    </section>
+
+    <section class="benefits">
+        <div class="container">
+            <h2>O que você vai encontrar no Guia:</h2>
+            <div class="benefit-grid">
+                <div class="glass-card">
+                    <span class="benefit-icon">🥘</span>
+                    <h3>30 Receitas</h3>
+                    <p>Do pequeno-almoço ao jantar, com doces fit deliciosos que não estragam a dieta.</p>
+                </div>
+                <div class="glass-card">
+                    <span class="benefit-icon">⏱️</span>
+                    <h3>Praticidade Total</h3>
+                    <p>Receitas prontas em minutos para dias corridos de trabalho e estudos.</p>
+                </div>
+                <div class="glass-card">
+                    <span class="benefit-icon">💸</span>
+                    <h3>Custo-Benefício</h3>
+                    <p>Ingredientes baratos que você já tem em casa ou encontra no mercado da esquina.</p>
+                </div>
+            </div>
+            <a href="https://pay.kiwify.com.br/jcIhnRo" class="cta-button pulse">SIM! QUERO ACESSO AO GUIA</a>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2>O que dizem sobre o nosso método:</h2>
+            <div class="testi-grid">
+                <div class="testi-card">
+                    "Eu sempre achei que dieta era passar fome. Com as receitas de almoço desse e-book eu como super bem, economizo no supermercado e já perdi 4kg no primeiro mês!"
+                    <span class="testi-author">- Mariana S., 32 anos</span>
+                </div>
+                <div class="testi-card">
+                    "A Panqueca de Aveia e os Doces Fit salvaram meu fim de semana. Eu não sinto mais aquela compulsão por açúcar e minhas roupas já estão mais folgadas."
+                    <span class="testi-author">- Rafaela G., 28 anos</span>
+                </div>
+
+                <div class="testi-card">
+                    "Trabalho o dia todo e nunca tinha tempo para preparar um café da manhã saudável. As receitas de 5 minutos, como a crepioca turbinada, mudaram minha rotina. Tenho muito mais energia e a barriga desinchou na primeira semana!"
+                    <span class="testi-author">- Carlos M., 35 anos</span>
+                </div>
+
+                <div class="testi-card">
+                    "O melhor investimento que fiz! Achei que ia ter que cozinhar uma comida pra mim e outra pra minha família, mas o estrogonofe fit e a pizza de frigideira todo mundo aqui em casa amou. Emagrecer comendo pizza na sexta-feira é surreal de bom."
+                    <span class="testi-author">- Juliana R., 41 anos</span>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <section class="guarantee">
+        <div class="container">
+            <div class="guarantee-box">
+                <span style="font-size: 4rem; display: block; margin-bottom: 10px;">🛡️</span>
+                <h2>Garantia Incondicional de 7 Dias</h2>
+                <p>O seu risco é absolutamente ZERO. Se você comprar o e-book, testar as receitas e achar que a comida não é saborosa ou não atende suas expectativas, basta enviar um único e-mail que devolveremos 100% do seu dinheiro, sem perguntas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="container">
+            <h2>Perguntas Frequentes</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">Os ingredientes são caros? <span class="arrow">▼</span></button>
+                    <div class="faq-answer"><p>Não! O foco do e-book é justamente usar ingredientes acessíveis de qualquer mercado de bairro.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">Vou receber o livro em casa? <span class="arrow">▼</span></button>
+                    <div class="faq-answer"><p>Este é um E-book 100% digital. Você recebe o acesso no seu e-mail imediatamente após a aprovação do pagamento para ler no celular, tablet ou PC.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="offer" id="comprar">
+        <div class="container">
+            <h2>Comece a sua transformação hoje!</h2>
+            
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80" alt="Prato Fit" class="final-dish-img">
+
+            <p class="price-call">De <del>R$ 97,90</del> por apenas:</p>
+            <p class="final-price">R$ 9,90</p>
+            <a href="https://pay.kiwify.com.br/jcIhnRo" class="cta-button pulse">QUERO GARANTIR O MEU ACESSO</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Trama Co. - Todos os direitos reservados.</p>
+            <p>Este produto não substitui o acompanhamento de um médico ou nutricionista profissional.</p>
+        </div>
+    </footer>
+
+    <div class="floating-bottom-bar" id="floatingBar">
+        <a href="https://pay.kiwify.com.br/jcIhnRo" class="cta-button pulse">COMPRAR AGORA - R$ 9,90</a>
+    </div>
+
+    <script>
+        // Lógica do Contador Regressivo
+        let time = 15 * 60; // 15 minutos
+        const timerEl = document.getElementById('timer');
+        
+        setInterval(() => {
+            const minutes = Math.floor(time / 60);
+            let seconds = time % 60;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            timerEl.innerHTML = `${minutes}:${seconds}`;
+            if(time > 0) time--;
+        }, 1000);
+
+        // Lógica do FAQ (Sanfona)
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const answer = item.querySelector('.faq-answer');
+                
+                document.querySelectorAll('.faq-item').forEach(otherItem => {
+                    if(otherItem !== item) {
+                        otherItem.classList.remove('active');
+                        otherItem.querySelector('.faq-answer').style.maxHeight = null;
+                    }
+                });
+
+                item.classList.toggle('active');
+                if (item.classList.contains('active')) {
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                } else {
+                    answer.style.maxHeight = null;
+                }
+            });
+        });
+
+        // Lógica do Botão Perseguidor Fixo no Rodapé
+        window.addEventListener('scroll', () => {
+            const floatBar = document.getElementById('floatingBar');
+            // Ele só aparece depois que o cliente desce 500 pixels (saindo do topo)
+            if(window.scrollY > 500) {
+                floatBar.classList.add('show');
+            } else {
+                floatBar.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
